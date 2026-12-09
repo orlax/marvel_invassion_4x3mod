@@ -193,6 +193,11 @@ internal static class Program
         }
     }
 
+    private static string GetExecutableDir()
+    {
+        return Path.GetDirectoryName(Environment.ProcessPath) ?? AppContext.BaseDirectory;
+    }
+
     private static string? ResolveGameDir(string? explicitDir)
     {
         if (!string.IsNullOrEmpty(explicitDir))
@@ -204,7 +209,7 @@ internal static class Program
         string cwd = Directory.GetCurrentDirectory();
         if (HasGameFiles(cwd)) return cwd;
 
-        string exeDir = AppContext.BaseDirectory;
+        string exeDir = GetExecutableDir();
         if (HasGameFiles(exeDir)) return exeDir;
 
         return null;
@@ -219,12 +224,14 @@ internal static class Program
 
     private static string? FindModDll(string gameDir)
     {
+        string exeDir = GetExecutableDir();
         string[] candidates =
         {
-            Path.Combine(AppContext.BaseDirectory, ModDllName),
+            Path.Combine(exeDir, ModDllName),
             Path.Combine(Directory.GetCurrentDirectory(), ModDllName),
             Path.Combine(gameDir, ModDllName),
-            Path.Combine(AppContext.BaseDirectory, "..", "MarvelAspectMod", "bin", "Release", "net47", ModDllName)
+            Path.Combine(AppContext.BaseDirectory, ModDllName),
+            Path.Combine(exeDir, "..", "MarvelAspectMod", "bin", "Release", "net47", ModDllName)
         };
 
         return candidates.FirstOrDefault(File.Exists);
