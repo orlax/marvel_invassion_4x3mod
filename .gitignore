@@ -1,0 +1,22 @@
+# Build outputs
+bin/
+obj/
+release/
+dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Never commit copyrighted game binaries or backups!
+Game.exe
+ParisEngine.dll
+ParisSerializers.dll
+FNA.dll
+FNA3D.dll
+NLog.dll
+backup_original/

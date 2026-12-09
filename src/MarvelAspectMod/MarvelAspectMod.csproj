@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net47</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>MarvelAspectMod</AssemblyName>
+    <RootNamespace>MarvelAspectMod</RootNamespace>
+    <OutputType>Library</OutputType>
+    <DebugType>portable</DebugType>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- Override on the command line: -p:GameDir="/path/to/MarvelCosmicInvasion" -->
+    <GameDir Condition="'$(GameDir)' == ''">../../../marvel</GameDir>
+    <OrigDllDir Condition="Exists('$(GameDir)/mod/backups/ParisEngine.dll')">$(GameDir)/mod/backups</OrigDllDir>
+    <OrigDllDir Condition="'$(OrigDllDir)' == ''">$(GameDir)</OrigDllDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net47" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="FNA">
+      <HintPath>$(GameDir)/FNA.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>$(GameDir)/NLog.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ParisEngine">
+      <HintPath>$(OrigDllDir)/ParisEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Game">
+      <HintPath>$(OrigDllDir)/Game.exe</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
