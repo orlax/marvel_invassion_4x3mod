@@ -101,6 +101,8 @@ internal static class Program
         var resolver = new DefaultAssemblyResolver();
         resolver.AddSearchDirectory(gameDir);
         resolver.AddSearchDirectory(backupDir);
+        resolver.AddSearchDirectory(AppContext.BaseDirectory);
+        resolver.AddSearchDirectory(System.Runtime.InteropServices.RuntimeEnvironment.GetRuntimeDirectory());
 
         using var modAsm = AssemblyDefinition.ReadAssembly(gameModDll, new ReaderParameters { AssemblyResolver = resolver });
 
