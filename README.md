@@ -1,6 +1,19 @@
 # Marvel Cosmic Invasion — 4:3 & Pocket DMG Aspect Ratio Mod
 
-Native **4:3 (`360 × 270`)** and **AYANEO Pocket DMG (`310 × 270`)** aspect ratio support for *Marvel Cosmic Invasion* (PC / Windows / Steam Deck / Pocket DMG containers), with dynamic UI/HUD layout adaptation, beat-'em-up locked-room camera panning, and live in-game switching.
+<table>
+	<tr>
+		<td><img src="screenshots/title.png" /></td>
+		<td><img src="screenshots/selection.png" /></td>
+		<td><img src="screenshots/ingame.png" /></td>
+	</tr>
+</table>
+
+I wanted to play Marvel Cosmic Invasion on my  **AYANEO Pocket DMG** so I created this mod to add 4:3 / squarish aspect ratio support. It is not 100% perfect but it works well enough
+
+It adds a new option at the bottom of the menu, to enable this aspect ratio (defaults to auto) 
+
+UI/HUD layout adaptation
+Camera adjusted to pan around so you can still see the full rooms.
 
 > **No copyrighted game files are distributed in this repository.** The included `ApplyMod` patcher modifies your own local `ParisEngine.dll` and `Game.exe` cleanly using [Mono.Cecil](https://github.com/jbevain/cecil), automatically backing up the originals first.
 
